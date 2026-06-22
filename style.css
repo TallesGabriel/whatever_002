@@ -1,0 +1,258 @@
+/* --- Configurações Gerais e Paleta de Cores --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    /* Fundo degradê com as cores solicitadas: Preto, Vermelho, Roxo e Azul */
+    background: linear-gradient(135deg, #000000 0%, #170122 35%, #010d2d 70%, #290101 100%);
+    background-attachment: fixed;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    /* Destaque visual forte no título principal */
+    text-shadow: 0 0 15px #ff0044, 0 0 30px #8800ff, 0 0 45px #00d9ff;
+    animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 15px #ff0044, 0 0 25px #8800ff; }
+    100% { text-shadow: 0 0 25px #ff0044, 0 0 40px #00d9ff, 0 0 50px #8800ff; }
+}
+
+/* --- Sistema de Abas Alternáveis --- */
+.tab-system {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.tab-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    padding: 15px 35px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #333;
+    color: #aaa;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    border-color: #00d9ff;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+/* Ocultar Inputs de Rádio */
+input[type="radio"] {
+    display: none;
+}
+
+/* Lógica de Alternância das Páginas */
+#tab-killers:checked ~ .content-killers,
+#tab-survivors:checked ~ .content-survivors {
+    display: grid;
+}
+
+#tab-killers:checked ~ .tab-navigation label[for="tab-killers"] {
+    background: #ff0044;
+    color: #fff;
+    border-color: #ff0044;
+    box-shadow: 0 0 25px #ff0044;
+}
+
+#tab-survivors:checked ~ .tab-navigation label[for="tab-survivors"] {
+    background: #8800ff;
+    color: #fff;
+    border-color: #8800ff;
+    box-shadow: 0 0 25px #8800ff;
+}
+
+/* --- Grid de Flashcards --- */
+.cards-grid {
+    display: none; /* Escondido por padrão, ativado pelo botão de rádio acima */
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+    padding: 10px;
+}
+
+/* --- Estrutura Base do Card --- */
+.card {
+    background: rgba(10, 10, 15, 0.85);
+    border: 2px solid #222;
+    border-radius: 16px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* --- Padrões de Fundo com Imagens dos Killers (Opcional por Card) --- */
+/* Substitua as URLs abaixo pelos ficheiros com transparência/pattern dos Killers */
+.killer-card-2011x::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('pattern_2011x.png'); background-repeat: no-repeat;
+    background-position: bottom right; opacity: 0.15; pointer-events: none; z-index: 0;
+}
+.killer-card-fleetway::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('pattern_fleetway.png'); background-repeat: no-repeat;
+    background-position: bottom right; opacity: 0.15; pointer-events: none; z-index: 0;
+}
+.killer-card-kolossos::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('pattern_kolossos.png'); background-repeat: no-repeat;
+    background-position: bottom right; opacity: 0.15; pointer-events: none; z-index: 0;
+}
+
+.card-inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Efeitos de Destaque (Hover) --- */
+.content-survivors .card:hover {
+    transform: translateY(-8px);
+    border-color: #00d9ff;
+    box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+}
+
+.content-killers .card:hover {
+    transform: translateY(-8px);
+    border-color: #ff0044;
+    box-shadow: 0 0 30px rgba(255, 0, 68, 0.3);
+}
+
+/* --- Destaque das Imagens dos Personagens --- */
+.card-image-wrapper {
+    width: 100%;
+    height: 200px;
+    background: #050508;
+    border: 3px solid #00d9ff; /* Moldura iluminada */
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+}
+
+/* Borda vermelha para destacar imagens dos Killers */
+.content-killers .card-image-wrapper {
+    border-color: #ff0044;
+}
+
+.character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    position: relative;
+}
+
+.card-image-placeholder {
+    position: absolute;
+    font-size: 0.9rem;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+/* --- Destaque das Escritas --- */
+/* NOME DO KILLER ESCRITO EM VERMELHO BRILHANTE */
+.killer-name {
+    color: #ff0044 !important;
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 0, 68, 0.6), 0 0 20px rgba(255, 0, 68, 0.3);
+}
+
+/* NOME DO SURVIVOR EM AZUL */
+.survivor-name {
+    color: #00d9ff;
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+}
+
+/* Caixas de Texto Detalhado */
+.info-section {
+    margin-top: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #8800ff; /* Linha roxa de destaque lateral */
+    transition: background 0.3s ease;
+}
+
+.content-killers .info-section {
+    border-left-color: #ff0044; /* Linha vermelha para os Killers */
+}
+
+.card:hover .info-section {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Destaque das etiquetas de Habilidade/Passiva/Lore */
+.info-section strong {
+    color: #ffcc00; /* Destaque em Amarelo Ouro */
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.info-section p {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+/* Estilo Exclusivo para as seções de Lore */
+.lore-section {
+    border-left-color: #00d9ff !important; /* Destaque azul celeste para a história */
+    margin-top: auto;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.lore-text {
+    font-style: italic;
+    color: #b5b5bd !important;
+}
